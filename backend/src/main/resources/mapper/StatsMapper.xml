@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongji.ais.mapper.StatsMapper">
+
+    <select id="overview" resultType="map">
+        SELECT VesselCount        AS vesselCount,
+               VesselFromCsv      AS vesselFromCsv,
+               VesselFromNoaa     AS vesselFromNoaa,
+               TrackPointCount    AS trackPointCount,
+               TrackVesselCount   AS trackVesselCount,
+               RawRowCount        AS rawRowCount,
+               PortCount          AS portCount,
+               BerthCount         AS berthCount,
+               ActiveDockCount    AS activeDockCount,
+               BatchCount         AS batchCount,
+               RejectedCount      AS rejectedCount,
+               QualityIssueCount  AS qualityIssueCount
+          FROM v_data_overview
+    </select>
+
+    <select id="shipTypeDistribution" resultType="map">
+        SELECT COALESCE(ShipType, '未知') AS name, COUNT(*) AS value
+          FROM vessel
+         GROUP BY COALESCE(ShipType, '未知')
+         ORDER BY value DESC
+    </select>
+
+    <select id="sourceDistribution" resultType="map">
+        SELECT DataSource AS name, COUNT(*) AS value
+          FROM vessel
+         GROUP BY DataSource
+         ORDER BY value DESC
+    </select>
+
+    <!-- 精确行数（InnoDB 的 TABLE_ROWS 为估算值，这里逐表 COUNT 以保证与页面口径一致） -->
+    <select id="tableStats" resultType="map">
+        SELECT 'vessel' AS name, COUNT(*) AS `rows` FROM vessel
+        UNION ALL SELECT 'track_point', COUNT(*) FROM track_point
+        UNION ALL SELECT 'ais_raw', COUNT(*) FROM ais_raw
+        UNION ALL SELECT 'port', COUNT(*) FROM port
+        UNION ALL SELECT 'berth', COUNT(*) FROM berth
+        UNION ALL SELECT 'vessel_dock', COUNT(*) FROM vessel_dock
+        UNION ALL SELECT 'import_batch', COUNT(*) FROM import_batch
+        UNION ALL SELECT 'data_quality_issue', COUNT(*) FROM data_quality_issue
+        UNION ALL SELECT 'rejected_row', COUNT(*) FROM rejected_row
+    </select>
+
+    <select id="dbVersion" resultType="string">
+        SELECT VERSION()
+    </select>
+</mapper>

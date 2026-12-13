@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongji.ais.mapper.DockMapper">
+
+    <resultMap id="DockMap" type="com.tongji.ais.entity.DockDetail">
+        <id column="DockID" property="dockId"/>
+        <result column="MMSI" property="mmsi"/>
+        <result column="ShipName" property="shipName"/>
+        <result column="ShipType" property="shipType"/>
+        <result column="BerthID" property="berthId"/>
+        <result column="BerthName" property="berthName"/>
+        <result column="PortID" property="portId"/>
+        <result column="PortName" property="portName"/>
+        <result column="PortCode" property="portCode"/>
+        <result column="ArrivalTime" property="arrivalTime"/>
+        <result column="DepartureTime" property="departureTime"/>
+        <result column="DockState" property="dockState"/>
+        <result column="DataSource" property="dataSource"/>
+        <result column="Note" property="note"/>
+    </resultMap>
+
+    <select id="findDocks" resultMap="DockMap">
+        SELECT DockID, MMSI, ShipName, ShipType, BerthID, BerthName, PortID, PortName, PortCode,
+               ArrivalTime, DepartureTime, DockState, DataSource, Note
+          FROM v_dock_detail
+        <where>
+            <if test="active != null and active">
+                AND DepartureTime IS NULL
+            </if>
+            <if test="portId != null">
+                AND PortID = #{portId}
+            </if>
+        </where>
+         ORDER BY (DepartureTime IS NULL) DESC, ArrivalTime DESC
+         LIMIT #{limit}
+    </select>
+
+    <select id="findById" resultMap="DockMap">
+        SELECT DockID, MMSI, ShipName, ShipType, BerthID, BerthName, PortID, PortName, PortCode,
+               ArrivalTime, DepartureTime, DockState, DataSource, Note
+          FROM v_dock_detail
+         WHERE DockID = #{dockId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="dockId" keyColumn="DockID">
+        INSERT INTO vessel_dock (MMSI, BerthID, ArrivalTime, DepartureTime, DataSource, Note)
+        VALUES (#{mmsi}, #{berthId}, #{arrivalTime}, #{departureTime}, #{dataSource}, #{note})
+    </insert>
+
+    <update id="depart">
+        UPDATE vessel_dock
+           SET DepartureTime = #{departureTime}
+         WHERE DockID = #{dockId}
+    </update>
+
+    <select id="countActiveByBerth" resultType="long">
+        SELECT COUNT(*) FROM vessel_dock WHERE BerthID = #{berthId} AND DepartureTime IS NULL
+    </select>
+
+    <select id="countActiveByVessel" resultType="long">
+        SELECT COUNT(*) FROM vessel_dock WHERE MMSI = #{mmsi} AND DepartureTime IS NULL
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM vessel_dock
+    </select>
+</mapper>

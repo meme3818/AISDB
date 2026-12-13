@@ -1,0 +1,61 @@
+MMSI,IssueType,FieldName,Detail,SourceFile
+219014412,STATIC_CONFLICT,ShipType,2 种取值: Sailing×36; Reserved×15,archive/ais_data.csv
+255805988,STATIC_CONFLICT,Width,2 种取值: 12.0×119; 14.0×7,archive/ais_data.csv
+219996000,STATIC_CONFLICT,ShipType,2 种取值: Reserved×147; Towing×71,archive/ais_data.csv
+219001083,STATIC_CONFLICT,Width,2 种取值: 8.0×44; 7.0×1,archive/ais_data.csv
+245861000,STATIC_CONFLICT,Length,2 种取值: 155.0×7; 154.0×1,archive/ais_data.csv
+219203000,STATIC_CONFLICT,Length,2 种取值: 35.0×133; 33.0×39,archive/ais_data.csv
+219023833,STATIC_CONFLICT,Width,2 种取值: 4.0×170; 5.0×1,archive/ais_data.csv
+219592000,STATIC_CONFLICT,Width,2 种取值: 28.0×1297; 26.0×150,archive/ais_data.csv
+219592000,STATIC_CONFLICT,Length,2 种取值: 171.0×1297; 169.0×150,archive/ais_data.csv
+220449000,STATIC_CONFLICT,Length,2 种取值: 162.0×39; 164.0×37,archive/ais_data.csv
+266262000,STATIC_CONFLICT,Width,2 种取值: 28.0×245; 30.0×125,archive/ais_data.csv
+230645000,STATIC_CONFLICT,Length,2 种取值: 158.0×54; 159.0×37,archive/ais_data.csv
+219023945,STATIC_CONFLICT,Length,2 种取值: 14.0×219; 15.0×65,archive/ais_data.csv
+248617000,STATIC_CONFLICT,ShipType,2 种取值: Cargo×183; Dredging×27,archive/ais_data.csv
+209657000,STATIC_CONFLICT,Width,2 种取值: 9.0×90; 21.0×33,archive/ais_data.csv
+209657000,STATIC_CONFLICT,Length,2 种取值: 32.0×90; 137.0×33,archive/ais_data.csv
+248886000,STATIC_CONFLICT,Width,2 种取值: 14.0×405; 12.0×171,archive/ais_data.csv
+266248000,STATIC_CONFLICT,Length,2 种取值: 190.0×199; 191.0×44,archive/ais_data.csv
+219013964,STATIC_CONFLICT,ShipType,2 种取值: Reserved×140; Towing×72,archive/ais_data.csv
+219013964,STATIC_CONFLICT,Width,2 种取值: 8.0×203; 78.0×9,archive/ais_data.csv
+219013964,STATIC_CONFLICT,Length,3 种取值: 32.0×138; 30.0×65; 295.0×9,archive/ais_data.csv
+219000195,STATIC_CONFLICT,ShipType,2 种取值: Dredging×464; Sailing×15,archive/ais_data.csv
+273422380,STATIC_CONFLICT,ShipType,2 种取值: Dredging×4; Cargo×4,archive/ais_data.csv
+211553000,STATIC_CONFLICT,ShipType,2 种取值: Cargo×573; Dredging×5,archive/ais_data.csv
+219015579,STATIC_CONFLICT,ShipType,2 种取值: Tug×262; Towing×73,archive/ais_data.csv
+219777000,STATIC_CONFLICT,ShipType,3 种取值: Dredging×138; Sailing×14; Reserved×4,archive/ais_data.csv
+209953000,STATIC_CONFLICT,Width,2 种取值: 10.0×77; 19.0×53,archive/ais_data.csv
+209953000,STATIC_CONFLICT,Length,2 种取值: 30.0×77; 126.0×53,archive/ais_data.csv
+218802000,STATIC_CONFLICT,Width,2 种取值: 13.0×206; 12.0×38,archive/ais_data.csv
+219313000,STATIC_CONFLICT,Length,2 种取值: 77.0×67; 75.0×54,archive/ais_data.csv
+210084000,STATIC_CONFLICT,Length,2 种取值: 110.0×44; 109.0×1,archive/ais_data.csv
+219001771,STATIC_CONFLICT,Width,2 种取值: 5.0×213; 6.0×8,archive/ais_data.csv
+257340000,STATIC_CONFLICT,ShipType,3 种取值: Cargo×316; HSC×34; Fishing×24,archive/ais_data.csv
+215021000,STATIC_CONFLICT,ShipType,2 种取值: Tug×38; Towing long/wide×22,archive/ais_data.csv
+311001012,STATIC_CONFLICT,Width,2 种取值: 19.0×45; 27.0×42,archive/ais_data.csv
+246571000,STATIC_CONFLICT,Width,2 种取值: 14.0×40; 12.0×1,archive/ais_data.csv
+220000037,STATIC_CONFLICT,Length,2 种取值: 9.0×28; 91.0×1,archive/ais_data.csv
+219005881,STATIC_CONFLICT,ShipType,2 种取值: Fishing×17; Pleasure×1,archive/ais_data.csv
+231026000,STATIC_CONFLICT,Length,2 种取值: 90.0×97; 87.0×11,archive/ais_data.csv
+311000195,STATIC_CONFLICT,Length,2 种取值: 190.0×55; 180.0×40,archive/ais_data.csv
+240480000,STATIC_CONFLICT,Length,2 种取值: 244.0×146; 243.0×42,archive/ais_data.csv
+248891000,STATIC_CONFLICT,ShipType,2 种取值: Tanker×310; Cargo×39,archive/ais_data.csv
+244810482,STATIC_CONFLICT,Length,2 种取值: 13.0×2; 14.0×1,archive/ais_data.csv
+220141000,STATIC_CONFLICT,Width,2 种取值: 14.0×272; 16.0×18,archive/ais_data.csv
+218292000,STATIC_CONFLICT,Length,2 种取值: 200.0×256; 199.0×84,archive/ais_data.csv
+257653000,STATIC_CONFLICT,Length,2 种取值: 155.0×683; 154.0×578,archive/ais_data.csv
+266308000,STATIC_CONFLICT,Length,2 种取值: 121.0×7; 124.0×7,archive/ais_data.csv
+219750000,STATIC_CONFLICT,ShipType,2 种取值: Tug×136; Towing long/wide×101,archive/ais_data.csv
+219000551,STATIC_CONFLICT,Width,2 种取值: 6.0×120; 42.0×1,archive/ais_data.csv
+219000551,STATIC_CONFLICT,Length,2 种取值: 23.0×120; 287.0×1,archive/ais_data.csv
+219794000,STATIC_CONFLICT,ShipType,2 种取值: Towing long/wide×179; Towing×113,archive/ais_data.csv
+211422510,STATIC_CONFLICT,Length,3 种取值: 178.0×118; 177.0×80; 690.0×1,archive/ais_data.csv
+255806119,STATIC_CONFLICT,Width,2 种取值: 12.0×237; 13.0×39,archive/ais_data.csv
+255806119,STATIC_CONFLICT,Length,2 种取值: 99.0×237; 100.0×39,archive/ais_data.csv
+219029761,STATIC_CONFLICT,Length,2 种取值: 81.0×121; 82.0×35,archive/ais_data.csv
+314600000,STATIC_CONFLICT,Width,2 种取值: 18.0×8; 20.0×2,archive/ais_data.csv
+314600000,STATIC_CONFLICT,Length,2 种取值: 93.0×8; 94.0×2,archive/ais_data.csv
+244850854,STATIC_CONFLICT,Length,2 种取值: 145.0×70; 146.0×35,archive/ais_data.csv
+266235000,STATIC_CONFLICT,Width,2 种取值: 23.0×84; 22.0×1,archive/ais_data.csv
+375378000,STATIC_CONFLICT,ShipType,2 种取值: Towing long/wide×210; Tug×28,archive/ais_data.csv

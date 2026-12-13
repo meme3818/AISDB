@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongji.ais.mapper.VesselMapper">
+
+    <resultMap id="VesselMap" type="com.tongji.ais.entity.Vessel">
+        <id column="MMSI" property="mmsi"/>
+        <result column="ShipName" property="shipName"/>
+        <result column="IMO" property="imo"/>
+        <result column="CallSign" property="callSign"/>
+        <result column="ShipType" property="shipType"/>
+        <result column="Length" property="length"/>
+        <result column="Width" property="width"/>
+        <result column="Draft" property="draft"/>
+        <result column="DataSource" property="dataSource"/>
+        <result column="Quality" property="quality"/>
+        <result column="Remark" property="remark"/>
+        <result column="CreatedAt" property="createdAt"/>
+        <result column="UpdatedAt" property="updatedAt"/>
+        <result column="trackCount" property="trackCount"/>
+        <result column="dockCount" property="dockCount"/>
+    </resultMap>
+
+    <sql id="baseCols">
+        v.MMSI, v.ShipName, v.IMO, v.CallSign, v.ShipType, v.Length, v.Width, v.Draft,
+        v.DataSource, v.Quality, v.Remark, v.CreatedAt, v.UpdatedAt
+    </sql>
+
+    <sql id="filters">
+        <if test="mmsi != null and mmsi != ''">
+            AND v.MMSI LIKE CONCAT(#{mmsi}, '%')
+        </if>
+        <if test="shipType != null and shipType != ''">
+            AND v.ShipType = #{shipType}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (v.ShipName LIKE CONCAT('%', #{keyword}, '%') OR v.MMSI LIKE CONCAT(#{keyword}, '%'))
+        </if>
+    </sql>
+
+    <select id="findPage" resultMap="VesselMap">
+        SELECT <include refid="baseCols"/>,
+               (SELECT COUNT(*) FROM track_point t WHERE t.MMSI = v.MMSI) AS trackCount,
+               (SELECT COUNT(*) FROM vessel_dock d WHERE d.MMSI = v.MMSI) AS dockCount
+          FROM vessel v
+        <where>
+            <include refid="filters"/>
+        </where>
+         ORDER BY (v.DataSource = 'NOAA_AIS') DESC, v.MMSI
+         LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+          FROM vessel v
+        <where>
+            <include refid="filters"/>
+        </where>
+    </select>
+
+    <select id="findByMmsi" resultMap="VesselMap">
+        SELECT <include refid="baseCols"/>,
+               (SELECT COUNT(*) FROM track_point t WHERE t.MMSI = v.MMSI) AS trackCount,
+               (SELECT COUNT(*) FROM vessel_dock d WHERE d.MMSI = v.MMSI) AS dockCount
+          FROM vessel v
+         WHERE v.MMSI = #{mmsi}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO vessel (MMSI, ShipName, IMO, CallSign, ShipType, Length, Width, Draft,
+                            DataSource, Quality, Remark)
+        VALUES (#{mmsi}, #{shipName}, #{imo}, #{callSign}, #{shipType}, #{length}, #{width}, #{draft},
+                #{dataSource}, #{quality}, #{remark})
+    </insert>
+
+    <update id="update">
+        UPDATE vessel
+           SET ShipName = #{shipName},
+               IMO      = #{imo},
+               CallSign = #{callSign},
+               ShipType = #{shipType},
+               Length   = #{length},
+               Width    = #{width},
+               Draft    = #{draft},
+               Quality  = #{quality},
+               Remark   = #{remark}
+         WHERE MMSI = #{mmsi}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM vessel WHERE MMSI = #{mmsi}
+    </delete>
+
+    <select id="listShipTypes" resultType="string">
+        SELECT DISTINCT ShipType
+          FROM vessel
+         WHERE ShipType IS NOT NULL AND ShipType &lt;&gt; ''
+         ORDER BY ShipType
+    </select>
+
+    <select id="countByType" resultType="map">
+        SELECT COALESCE(ShipType, '未知') AS name, COUNT(*) AS value
+          FROM vessel
+         GROUP BY COALESCE(ShipType, '未知')
+         ORDER BY value DESC
+    </select>
+
+    <select id="countBySource" resultType="map">
+        SELECT DataSource AS name, COUNT(*) AS value
+          FROM vessel
+         GROUP BY DataSource
+         ORDER BY value DESC
+    </select>
+</mapper>

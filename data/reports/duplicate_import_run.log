@@ -1,0 +1,54 @@
+[SKIP] 批次已导入，未重复追加: VESSEL_PROFILE (BatchID=1)
+[SKIP] 批次已导入，未重复追加: KAGGLE_CSV_RAW (BatchID=2)
+[SKIP] 批次已导入，未重复追加: NOAA_TRACK_LA_20230601 (BatchID=3)
+
+=== import summary ===
+1	VESSEL_PROFILE	4493	4493	0	SUCCESS
+
+2	KAGGLE_CSV_RAW	358351	358337	14	SUCCESS
+
+3	NOAA_TRACK_LA_20230601	231403	231403	0	SUCCESS
+
+=== table row counts ===
+vessel	4493
+
+track_point	231403
+
+ais_raw	358337
+
+port	8
+
+berth	24
+
+vessel_dock	3
+
+data_quality_issue	1525
+
+rejected_row	14
+
+=== overview view ===
+*************************** 1. row ***************************
+
+4493
+
+3890
+
+603
+
+231403
+
+603
+
+358337
+
+8
+
+24
+
+1
+
+3
+
+14
+
+1525

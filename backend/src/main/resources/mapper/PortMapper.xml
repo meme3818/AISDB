@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongji.ais.mapper.PortMapper">
+
+    <resultMap id="PortMap" type="com.tongji.ais.entity.Port">
+        <id column="PortID" property="portId"/>
+        <result column="PortCode" property="portCode"/>
+        <result column="PortName" property="portName"/>
+        <result column="Country" property="country"/>
+        <result column="Latitude" property="latitude"/>
+        <result column="Longitude" property="longitude"/>
+        <result column="DataSource" property="dataSource"/>
+        <result column="berthCount" property="berthCount"/>
+        <result column="occupiedCount" property="occupiedCount"/>
+    </resultMap>
+
+    <resultMap id="BerthMap" type="com.tongji.ais.entity.BerthOccupancy">
+        <id column="BerthID" property="berthId"/>
+        <result column="PortID" property="portId"/>
+        <result column="PortCode" property="portCode"/>
+        <result column="PortName" property="portName"/>
+        <result column="BerthName" property="berthName"/>
+        <result column="MaxLength" property="maxLength"/>
+        <result column="MaxWidth" property="maxWidth"/>
+        <result column="StoredStatus" property="storedStatus"/>
+        <result column="CalcStatus" property="calcStatus"/>
+        <result column="DockID" property="dockId"/>
+        <result column="MMSI" property="mmsi"/>
+        <result column="ShipName" property="shipName"/>
+        <result column="VesselLength" property="vesselLength"/>
+        <result column="ArrivalTime" property="arrivalTime"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="PortMap">
+        SELECT p.PortID, p.PortCode, p.PortName, p.Country, p.Latitude, p.Longitude, p.DataSource,
+               (SELECT COUNT(*) FROM berth b WHERE b.PortID = p.PortID) AS berthCount,
+               (SELECT COUNT(*) FROM v_berth_occupancy o
+                 WHERE o.PortID = p.PortID AND o.CalcStatus = 'OCCUPIED') AS occupiedCount
+          FROM port p
+         ORDER BY p.PortID
+    </select>
+
+    <select id="findById" resultMap="PortMap">
+        SELECT p.PortID, p.PortCode, p.PortName, p.Country, p.Latitude, p.Longitude, p.DataSource,
+               (SELECT COUNT(*) FROM berth b WHERE b.PortID = p.PortID) AS berthCount,
+               (SELECT COUNT(*) FROM v_berth_occupancy o
+                 WHERE o.PortID = p.PortID AND o.CalcStatus = 'OCCUPIED') AS occupiedCount
+          FROM port p
+         WHERE p.PortID = #{portId}
+    </select>
+
+    <select id="findBerthsByPort" resultMap="BerthMap">
+        SELECT * FROM v_berth_occupancy
+         WHERE PortID = #{portId}
+         ORDER BY BerthName
+    </select>
+
+    <select id="findAllBerths" resultMap="BerthMap">
+        SELECT * FROM v_berth_occupancy
+         ORDER BY PortCode, BerthName
+    </select>
+
+    <select id="findBerth" resultMap="BerthMap">
+        SELECT * FROM v_berth_occupancy WHERE BerthID = #{berthId}
+    </select>
+</mapper>

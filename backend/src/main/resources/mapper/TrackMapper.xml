@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongji.ais.mapper.TrackMapper">
+
+    <resultMap id="TrackMap" type="com.tongji.ais.entity.TrackPoint">
+        <id column="TrackID" property="trackId"/>
+        <result column="MMSI" property="mmsi"/>
+        <result column="Ts" property="ts"/>
+        <result column="Latitude" property="latitude"/>
+        <result column="Longitude" property="longitude"/>
+        <result column="SOG" property="sog"/>
+        <result column="COG" property="cog"/>
+        <result column="Heading" property="heading"/>
+        <result column="NavStatus" property="navStatus"/>
+        <result column="SourceBatch" property="sourceBatch"/>
+        <result column="SourceRow" property="sourceRow"/>
+    </resultMap>
+
+    <!-- 命中复合索引 idx_track_mmsi_ts (MMSI, Ts)，按观测时间排序返回 -->
+    <select id="findByMmsiAndRange" resultMap="TrackMap">
+        SELECT TrackID, MMSI, Ts, Latitude, Longitude, SOG, COG, Heading, NavStatus, SourceBatch, SourceRow
+          FROM track_point
+         WHERE MMSI = #{mmsi}
+           AND Ts &gt;= #{start}
+           AND Ts &lt;= #{end}
+         ORDER BY Ts
+         LIMIT #{limit}
+    </select>
+
+    <select id="topVessels" resultType="map">
+        SELECT MMSI AS mmsi, ShipName AS shipName, ShipType AS shipType,
+               PointCount AS pointCount, FirstTs AS firstTs, LastTs AS lastTs
+          FROM v_vessel_track_summary
+         ORDER BY PointCount DESC, MMSI
+         LIMIT #{limit}
+    </select>
+
+    <select id="pointsByHour" resultType="map">
+        SELECT DATE_FORMAT(Ts, '%H:00') AS hour, COUNT(*) AS count
+          FROM track_point
+         GROUP BY DATE_FORMAT(Ts, '%H:00')
+         ORDER BY hour
+    </select>
+
+    <select id="rangeOf" resultType="map">
+        SELECT MIN(Ts) AS minTs, MAX(Ts) AS maxTs, COUNT(*) AS count
+          FROM track_point
+         WHERE MMSI = #{mmsi}
+    </select>
+</mapper>

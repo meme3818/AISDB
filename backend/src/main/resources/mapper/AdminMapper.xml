@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongji.ais.mapper.AdminMapper">
+
+    <resultMap id="BatchMap" type="com.tongji.ais.entity.ImportBatch">
+        <id column="BatchID" property="batchId"/>
+        <result column="BatchName" property="batchName"/>
+        <result column="SourceFile" property="sourceFile"/>
+        <result column="FileSha256" property="fileSha256"/>
+        <result column="TotalRows" property="totalRows"/>
+        <result column="SuccessRows" property="successRows"/>
+        <result column="RejectedRows" property="rejectedRows"/>
+        <result column="Status" property="status"/>
+        <result column="Note" property="note"/>
+        <result column="ImportedAt" property="importedAt"/>
+    </resultMap>
+
+    <resultMap id="IssueMap" type="com.tongji.ais.entity.QualityIssue">
+        <id column="IssueID" property="issueId"/>
+        <result column="MMSI" property="mmsi"/>
+        <result column="IssueType" property="issueType"/>
+        <result column="FieldName" property="fieldName"/>
+        <result column="Detail" property="detail"/>
+        <result column="SourceFile" property="sourceFile"/>
+        <result column="CreatedAt" property="createdAt"/>
+    </resultMap>
+
+    <resultMap id="RejectMap" type="com.tongji.ais.entity.RejectedRow">
+        <id column="RejectID" property="rejectId"/>
+        <result column="BatchID" property="batchId"/>
+        <result column="SourceLine" property="sourceLine"/>
+        <result column="RawContent" property="rawContent"/>
+        <result column="Reason" property="reason"/>
+        <result column="CreatedAt" property="createdAt"/>
+    </resultMap>
+
+    <select id="findBatches" resultMap="BatchMap">
+        SELECT BatchID, BatchName, SourceFile, FileSha256, TotalRows, SuccessRows, RejectedRows,
+               Status, Note, ImportedAt
+          FROM import_batch
+         ORDER BY BatchID
+    </select>
+
+    <select id="findIssues" resultMap="IssueMap">
+        SELECT IssueID, MMSI, IssueType, FieldName, Detail, SourceFile, CreatedAt
+          FROM data_quality_issue
+        <where>
+            <if test="type != null and type != ''">
+                AND IssueType = #{type}
+            </if>
+        </where>
+         ORDER BY IssueID
+         LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countIssues" resultType="long">
+        SELECT COUNT(*) FROM data_quality_issue
+        <where>
+            <if test="type != null and type != ''">
+                AND IssueType = #{type}
+            </if>
+        </where>
+    </select>
+
+    <select id="issueTypeCounts" resultType="map">
+        SELECT IssueType AS name, COUNT(*) AS value
+          FROM data_quality_issue
+         GROUP BY IssueType
+         ORDER BY value DESC
+    </select>
+
+    <select id="findRejects" resultMap="RejectMap">
+        SELECT RejectID, BatchID, SourceLine, RawContent, Reason, CreatedAt
+          FROM rejected_row
+         ORDER BY RejectID
+         LIMIT #{limit}
+    </select>
+</mapper>

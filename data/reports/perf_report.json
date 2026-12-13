@@ -1,0 +1,56 @@
+{
+  "vessel": "368159190",
+  "rows": 231403,
+  "cases": [
+    {
+      "case": "4h",
+      "start": "2023-06-01 08:00:00",
+      "end": "2023-06-01 12:00:00",
+      "indexed_runs_s": [
+        0.001325,
+        0.001204,
+        0.00109825,
+        0.00100475,
+        0.0010045
+      ],
+      "noindex_runs_s": [
+        0.0891475,
+        0.09134525,
+        0.09040475,
+        0.089331,
+        0.08631825
+      ],
+      "indexed_median_ms": 1.098,
+      "noindex_median_ms": 89.331,
+      "plan_indexed": "-> Aggregate: count(0), avg(track_point.SOG)  (cost=123 rows=1) (actual time=0.745..0.745 rows=1 loops=1)\n    -> Index range scan on track_point using idx_track_mmsi_ts over (MMSI = '368159190' AND '2023-06-01 08:00:00' <= Ts <= '2023-06-01 12:00:00'), with index condition: ((track_point.MMSI = '368159190') and (track_point.Ts between '2023-06-01 08:00:00' and '2023-06-01 12:00:00'))  (cost=101 rows=224) (actual time=0.224..0.705 rows=224 loops=1)\n",
+      "plan_noindex": "-> Aggregate: count(0), avg(track_point_noindex.SOG), min(track_point_noindex.Ts), max(track_point_noindex.Ts)  (cost=23398 rows=1) (actual time=104..104 rows=1 loops=1)\n    -> Filter: ((track_point_noindex.MMSI = '368159190') and (track_point_noindex.Ts between '2023-06-01 08:00:00' and '2023-06-01 12:00:00'))  (cost=23141 rows=2571) (actual time=29.8..104 rows=224 loops=1)\n        -> Table scan on track_point_noindex  (cost=23141 rows=231403) (actual time=0.473..75 rows=231403 loops=1)\n",
+      "plan_indexed_plain": "1\tSIMPLE\ttrack_point\tNULL\trange\tidx_track_mmsi_ts,idx_track_ts\tidx_track_mmsi_ts\t41\tNULL\t224\t100.00\tUsing index condition",
+      "speedup": 81.4
+    },
+    {
+      "case": "day",
+      "start": "2023-06-01 00:00:00",
+      "end": "2023-06-01 23:59:59",
+      "indexed_runs_s": [
+        0.01215875,
+        0.0049525,
+        0.0048185,
+        0.00402075,
+        0.00401625
+      ],
+      "noindex_runs_s": [
+        0.08842575,
+        0.090975,
+        0.0888765,
+        0.0908845,
+        0.088047
+      ],
+      "indexed_median_ms": 4.819,
+      "noindex_median_ms": 88.876,
+      "plan_indexed": "-> Aggregate: count(0), avg(track_point.SOG)  (cost=743 rows=1) (actual time=4.23..4.23 rows=1 loops=1)\n    -> Index range scan on track_point using idx_track_mmsi_ts over (MMSI = '368159190' AND '2023-06-01 00:00:00' <= Ts <= '2023-06-01 23:59:59'), with index condition: ((track_point.MMSI = '368159190') and (track_point.Ts between '2023-06-01 00:00:00' and '2023-06-01 23:59:59'))  (cost=608 rows=1350) (actual time=0.498..4.04 rows=1350 loops=1)\n",
+      "plan_noindex": "-> Aggregate: count(0), avg(track_point_noindex.SOG), min(track_point_noindex.Ts), max(track_point_noindex.Ts)  (cost=23398 rows=1) (actual time=104..104 rows=1 loops=1)\n    -> Filter: ((track_point_noindex.MMSI = '368159190') and (track_point_noindex.Ts between '2023-06-01 00:00:00' and '2023-06-01 23:59:59'))  (cost=23141 rows=2571) (actual time=0.531..103 rows=1350 loops=1)\n        -> Table scan on track_point_noindex  (cost=23141 rows=231403) (actual time=0.517..74 rows=231403 loops=1)\n",
+      "plan_indexed_plain": "1\tSIMPLE\ttrack_point\tNULL\trange\tidx_track_mmsi_ts,idx_track_ts\tidx_track_mmsi_ts\t41\tNULL\t1350\t100.00\tUsing index condition",
+      "speedup": 18.4
+    }
+  ]
+}

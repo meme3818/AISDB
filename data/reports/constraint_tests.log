@@ -1,0 +1,46 @@
+
+------------------------------------------------------------
+test_case
+T1 正常靠泊（预期成功，作为后续冲突测试的基准）
+test_case
+T2 同一泊位同一时段重复分配（预期被触发器 BERTH_CONFLICT 拒绝）
+ERROR 1644 (45000) at line 38: BERTH_CONFLICT: 该泊位在所选时段已被占用
+test_case
+T3 同一船舶同时停靠两个泊位（预期被触发器 VESSEL_CONFLICT 拒绝）
+ERROR 1644 (45000) at line 42: VESSEL_CONFLICT: 该船舶在所选时段已停靠其他泊位
+test_case
+T4 出港时间早于进港时间（预期被触发器 INVALID_TIME 拒绝）
+ERROR 1644 (45000) at line 46: INVALID_TIME: 出港时间不能早于进港时间
+test_case
+T5 船长超过泊位最大靠泊长度（预期被触发器 BERTH_TOO_SMALL 拒绝）
+ERROR 1644 (45000) at line 49: BERTH_TOO_SMALL: 船长超过泊位最大靠泊长度
+test_case
+T6 清理测试靠泊记录（预期成功）
+test_case
+T7 轨迹点引用不存在的船舶（预期被外键 fk_track_vessel 拒绝）
+ERROR 1452 (23000) at line 57: Cannot add or update a child row: a foreign key constraint fails (`ais_monitor`.`track_point`, CONSTRAINT `fk_track_vessel` FOREIGN KEY (`MMSI`) REFERENCES `vessel` (`MMSI`) ON DELETE RESTRICT ON UPDATE CASCADE)
+test_case
+T8 纬度超出 [-90,90]（预期被 CHECK 约束拒绝）
+ERROR 3819 (HY000) at line 61: Check constraint 'chk_track_lat' is violated.
+test_case
+T9 经度超出 [-180,180]（预期被 CHECK 约束拒绝）
+ERROR 3819 (HY000) at line 65: Check constraint 'chk_track_lon' is violated.
+test_case
+T10 航速超出允许范围（预期被 CHECK 约束拒绝）
+ERROR 3819 (HY000) at line 69: Check constraint 'chk_track_sog' is violated.
+test_case
+T11 重复主键：重复插入同一 MMSI 的船舶档案（预期被主键拒绝）
+ERROR 1062 (23000) at line 73: Duplicate entry '215992000' for key 'vessel.PRIMARY'
+test_case
+T12 非法 MMSI：非 9 位数字（预期被 CHECK 约束拒绝）
+ERROR 3819 (HY000) at line 76: Check constraint 'chk_vessel_mmsi' is violated.
+test_case
+T13 删除仍有轨迹点的船舶（预期被外键 fk_track_vessel 拒绝）
+ERROR 1451 (23000) at line 79: Cannot delete or update a parent row: a foreign key constraint fails (`ais_monitor`.`track_point`, CONSTRAINT `fk_track_vessel` FOREIGN KEY (`MMSI`) REFERENCES `vessel` (`MMSI`) ON DELETE RESTRICT ON UPDATE CASCADE)
+test_case
+T14 重复轨迹点：同船同一观测时间（预期被唯一键 idx_track_mmsi_ts 拒绝）
+ERROR 1062 (23000) at line 82: Duplicate entry '215992000-2023-06-01 00:00:09' for key 'track_point.idx_track_mmsi_ts'
+test_case
+T15 泊位状态与未结束停靠记录一致性检查（预期 0 行不一致）
+summary
+约束测试执行完毕：以上 T2/T3/T4/T5/T7/T8/T9/T10/T11/T12/T13/T14 应全部报错，T15 应为空

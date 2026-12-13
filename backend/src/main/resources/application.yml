@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: ais-monitor
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/ais_monitor?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true&tinyInt1isBit=false
+    username: ${AIS_DB_USER:ais_app}
+    password: ${AIS_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.tongji.ais.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    default-statement-timeout: 30
+
+logging:
+  level:
+    com.tongji.ais: info
+    org.mybatis: warn
+
+app:
+  data:
+    # 轨迹数据来源说明，会在页面与汇报材料中展示
+    track-source: NOAA MarineCadastre AIS 2023-06-01 (UTC, Los Angeles / Long Beach)
+    simulated: false
+    description: 轨迹为 NOAA 公开真实 AIS 数据；港口/泊位与部分停靠事件为明确标注的演示数据

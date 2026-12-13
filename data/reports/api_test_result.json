@@ -1,0 +1,182 @@
+﻿[
+    {
+        "Id":  "TC01",
+        "Name":  "按 MMSI 前缀查询",
+        "Method":  "GET",
+        "Path":  "/vessels?mmsi=3666\u0026page=1\u0026size=10",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC02",
+        "Name":  "查询不存在的 MMSI",
+        "Method":  "GET",
+        "Path":  "/vessels?mmsi=000000000",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC03",
+        "Name":  "查询不存在的档案详情",
+        "Method":  "GET",
+        "Path":  "/vessels/999999999",
+        "Expect":  404,
+        "Actual":  404,
+        "Pass":  true,
+        "Message":  "未找到 MMSI=999999999 的船舶档案"
+    },
+    {
+        "Id":  "TC04",
+        "Name":  "重复主键新增档案",
+        "Method":  "POST",
+        "Path":  "/vessels",
+        "Expect":  409,
+        "Actual":  409,
+        "Pass":  true,
+        "Message":  "MMSI 366629000 已存在，不能重复创建"
+    },
+    {
+        "Id":  "TC05",
+        "Name":  "非法 MMSI 新增",
+        "Method":  "POST",
+        "Path":  "/vessels",
+        "Expect":  400,
+        "Actual":  400,
+        "Pass":  true,
+        "Message":  "mmsi: MMSI 必须为 9 位数字"
+    },
+    {
+        "Id":  "TC06",
+        "Name":  "删除有轨迹的船舶",
+        "Method":  "DELETE",
+        "Path":  "/vessels/366629000",
+        "Expect":  409,
+        "Actual":  409,
+        "Pass":  true,
+        "Message":  "该船舶存在 574 个轨迹点，禁止删除（外键限制）"
+    },
+    {
+        "Id":  "TC07",
+        "Name":  "正常轨迹查询",
+        "Method":  "GET",
+        "Path":  "/tracks?mmsi=366629000\u0026start=2023-06-01%2000:00:00\u0026end=2023-06-01%2023:59:59",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC08",
+        "Name":  "开始时间晚于结束时间",
+        "Method":  "GET",
+        "Path":  "/tracks?mmsi=366629000\u0026start=2023-06-01%2012:00:00\u0026end=2023-06-01%2008:00:00",
+        "Expect":  400,
+        "Actual":  400,
+        "Pass":  true,
+        "Message":  "开始时间必须早于结束时间"
+    },
+    {
+        "Id":  "TC09",
+        "Name":  "轨迹查询不存在船舶",
+        "Method":  "GET",
+        "Path":  "/tracks?mmsi=999999999\u0026start=2023-06-01%2000:00:00\u0026end=2023-06-01%2023:59:59",
+        "Expect":  404,
+        "Actual":  404,
+        "Pass":  true,
+        "Message":  "船舶档案不存在: 999999999"
+    },
+    {
+        "Id":  "TC10",
+        "Name":  "空时间范围轨迹",
+        "Method":  "GET",
+        "Path":  "/tracks?mmsi=366629000\u0026start=2023-06-02%2000:00:00\u0026end=2023-06-02%2023:59:59",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC11",
+        "Name":  "港口列表",
+        "Method":  "GET",
+        "Path":  "/ports",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC12",
+        "Name":  "洛杉矶港泊位",
+        "Method":  "GET",
+        "Path":  "/ports/1/berths",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC13",
+        "Name":  "靠泊：不存在的船舶",
+        "Method":  "POST",
+        "Path":  "/docks",
+        "Expect":  404,
+        "Actual":  404,
+        "Pass":  true,
+        "Message":  "船舶档案不存在，无法登记靠泊: 999999999"
+    },
+    {
+        "Id":  "TC14",
+        "Name":  "靠泊：占用中的泊位",
+        "Method":  "POST",
+        "Path":  "/docks",
+        "Expect":  409,
+        "Actual":  409,
+        "Pass":  true,
+        "Message":  "该泊位当前已有船舶停靠，请先登记离港"
+    },
+    {
+        "Id":  "TC15",
+        "Name":  "总览统计",
+        "Method":  "GET",
+        "Path":  "/stats/overview",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC16",
+        "Name":  "系统信息",
+        "Method":  "GET",
+        "Path":  "/system/info",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC17",
+        "Name":  "导入批次",
+        "Method":  "GET",
+        "Path":  "/admin/batches",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    },
+    {
+        "Id":  "TC18",
+        "Name":  "数据质量问题",
+        "Method":  "GET",
+        "Path":  "/admin/issues?page=1\u0026size=20",
+        "Expect":  200,
+        "Actual":  200,
+        "Pass":  true,
+        "Message":  "OK"
+    }
+]

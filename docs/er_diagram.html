@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; background: #ffffff;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #12263a;
+    width: 1500px; height: 900px; position: relative; overflow: hidden;
+  }
+  .title { position: absolute; left: 40px; top: 24px; font-size: 26px; font-weight: 700; }
+  .subtitle { position: absolute; left: 40px; top: 58px; font-size: 14px; color: #6b7f95; }
+  .entity {
+    position: absolute; width: 288px; background: #fff;
+    border: 1.5px solid #2f7bd6; border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(31, 74, 120, 0.12); overflow: hidden;
+  }
+  .entity .head {
+    background: linear-gradient(90deg, #12304d, #2f7bd6); color: #fff;
+    padding: 9px 12px; font-size: 15px; font-weight: 700; letter-spacing: .3px;
+  }
+  .entity .head small { display: block; font-size: 11px; font-weight: 400; opacity: .8; margin-top: 2px; }
+  .entity ul { list-style: none; margin: 0; padding: 6px 0; }
+  .entity li { padding: 3px 12px; font-size: 12.5px; display: flex; justify-content: space-between; }
+  .entity li .k { color: #12263a; }
+  .entity li .t { color: #8aa0b6; font-size: 11px; }
+  .pk { font-weight: 700; color: #b8860b; }
+  .fk { font-weight: 600; color: #2f7bd6; }
+  .staging { border-color: #909399; }
+  .staging .head { background: linear-gradient(90deg, #4b5563, #909399); }
+  .rel {
+    position: absolute; background: #fff8e6; border: 1.5px solid #d4a017;
+    color: #8a5a00; font-size: 12px; font-weight: 700; padding: 6px 10px;
+    transform: translate(-50%, -50%) rotate(45deg); width: 96px; height: 96px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .rel span { transform: rotate(-45deg); display: block; line-height: 1.2; }
+  .card { position: absolute; background: #f7fafd; border: 1px dashed #c9d6e3; border-radius: 8px;
+          padding: 8px 12px; font-size: 12px; color: #44586d; line-height: 1.7; }
+  svg { position: absolute; left: 0; top: 0; width: 1500px; height: 900px; }
+  .lbl { font-size: 12px; fill: #b03a2e; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="title">基于 AIS 数据的船舶轨迹动态监管与港口查询系统 · E-R 图</div>
+  <div class="subtitle">Chen 氏表示法 · 6 个实体 · 3 组实体联系</div>
+
+  <svg>
+    <!-- Vessel -> TrackPoint -->
+    <line x1="348" y1="180" x2="620" y2="180" stroke="#2f7bd6" stroke-width="2.2"/>
+    <text x="360" y="170" class="lbl">1</text>
+    <text x="596" y="170" class="lbl">N</text>
+
+    <!-- Port -> Berth -->
+    <line x1="348" y1="590" x2="620" y2="590" stroke="#2f7bd6" stroke-width="2.2"/>
+    <text x="360" y="580" class="lbl">1</text>
+    <text x="596" y="580" class="lbl">N</text>
+
+    <!-- Berth -> VesselDock -->
+    <line x1="908" y1="590" x2="1180" y2="590" stroke="#2f7bd6" stroke-width="2.2"/>
+    <text x="920" y="580" class="lbl">1</text>
+    <text x="1156" y="580" class="lbl">N</text>
+
+    <!-- Vessel -> VesselDock (through the corridor) -->
+    <polyline points="348,360 1000,360 1000,505 1180,505" fill="none" stroke="#2f7bd6" stroke-width="2.2" stroke-dasharray="7 5"/>
+    <text x="356" y="350" class="lbl">1</text>
+    <text x="1156" y="495" class="lbl">N</text>
+
+    <!-- AISRaw staged connection -->
+    
+  </svg>
+
+  <!-- Vessel -->
+  <div class="entity" style="left:60px; top:120px;">
+    <div class="head">Vessel 船舶档案<small>静态信息（低频更新）</small></div>
+    <ul>
+      <li><span class="k pk">MMSI</span><span class="t">CHAR(9) PK</span></li>
+      <li><span class="k">ShipName</span><span class="t">VARCHAR(64)</span></li>
+      <li><span class="k">IMO / CallSign</span><span class="t">可空</span></li>
+      <li><span class="k">ShipType</span><span class="t">VARCHAR(32)</span></li>
+      <li><span class="k">Length / Width / Draft</span><span class="t">DECIMAL</span></li>
+      <li><span class="k">DataSource / Quality</span><span class="t">来源与质量</span></li>
+    </ul>
+  </div>
+
+  <!-- TrackPoint -->
+  <div class="entity" style="left:620px; top:60px;">
+    <div class="head">TrackPoint 轨迹点<small>动态信息（高频写入）</small></div>
+    <ul>
+      <li><span class="k pk">TrackID</span><span class="t">BIGINT PK</span></li>
+      <li><span class="k fk">MMSI</span><span class="t">FK → Vessel</span></li>
+      <li><span class="k">Ts</span><span class="t">DATETIME (UTC)</span></li>
+      <li><span class="k">Latitude / Longitude</span><span class="t">DECIMAL(9,6)</span></li>
+      <li><span class="k">SOG / COG / Heading</span><span class="t">可空</span></li>
+      <li><span class="k">NavStatus</span><span class="t">VARCHAR(48)</span></li>
+      <li><span class="k fk">SourceBatch / SourceRow</span><span class="t">批次与行号</span></li>
+      <li><span class="k">UK (MMSI, Ts)</span><span class="t">核心复合索引</span></li>
+    </ul>
+  </div>
+
+  <!-- AISRaw -->
+  <div class="entity staging" style="left:1180px; top:60px;">
+    <div class="head">AISRaw 原始暂存<small>保留 CSV 原值，用于追溯</small></div>
+    <ul>
+      <li><span class="k pk">RawID</span><span class="t">BIGINT PK</span></li>
+      <li><span class="k">MMSI（原字符串）</span><span class="t">VARCHAR(16)</span></li>
+      <li><span class="k">NavStatus / ShipType</span><span class="t">原始文本</span></li>
+      <li><span class="k">SOG / COG / Heading</span><span class="t">可空</span></li>
+      <li><span class="k">Width / Length / Draught</span><span class="t">可空</span></li>
+      <li><span class="k">SourceFile / SourceLine</span><span class="t">行级溯源</span></li>
+      <li><span class="k fk">ImportBatch</span><span class="t">批次</span></li>
+    </ul>
+  </div>
+
+  <!-- Port -->
+  <div class="entity" style="left:60px; top:530px;">
+    <div class="head">Port 港口<small>空间锚地</small></div>
+    <ul>
+      <li><span class="k pk">PortID</span><span class="t">INT PK</span></li>
+      <li><span class="k">PortCode</span><span class="t">UN/LOCODE</span></li>
+      <li><span class="k">PortName / Country</span><span class="t">NOT NULL</span></li>
+      <li><span class="k">Latitude / Longitude</span><span class="t">DECIMAL(9,6)</span></li>
+      <li><span class="k">DataSource</span><span class="t">DEMO_SEED</span></li>
+    </ul>
+  </div>
+
+  <!-- Berth -->
+  <div class="entity" style="left:620px; top:530px;">
+    <div class="head">Berth 泊位<small>港口内部靠泊位置</small></div>
+    <ul>
+      <li><span class="k pk">BerthID</span><span class="t">INT PK</span></li>
+      <li><span class="k fk">PortID</span><span class="t">FK → Port</span></li>
+      <li><span class="k">BerthName</span><span class="t">UNIQUE(PortID,Name)</span></li>
+      <li><span class="k">MaxLength / MaxWidth</span><span class="t">靠泊能力</span></li>
+      <li><span class="k">Status</span><span class="t">FREE/OCCUPIED（触发器）</span></li>
+    </ul>
+  </div>
+
+  <!-- VesselDock -->
+  <div class="entity" style="left:1180px; top:470px;">
+    <div class="head">VesselDock 停靠事件<small>M:N 联系转换的关系模式</small></div>
+    <ul>
+      <li><span class="k pk">DockID</span><span class="t">BIGINT PK</span></li>
+      <li><span class="k fk">MMSI</span><span class="t">FK → Vessel</span></li>
+      <li><span class="k fk">BerthID</span><span class="t">FK → Berth</span></li>
+      <li><span class="k">ArrivalTime</span><span class="t">NOT NULL</span></li>
+      <li><span class="k">DepartureTime</span><span class="t">可空（在港）</span></li>
+      <li><span class="k">DataSource / Note</span><span class="t">DEMO/MANUAL</span></li>
+    </ul>
+  </div>
+
+  <!-- relationship diamonds -->
+  <div class="rel" style="left:474px; top:180px;"><span>产生<br>Generate</span></div>
+  <div class="rel" style="left:474px; top:590px;"><span>包含<br>Contain</span></div>
+  <div class="rel" style="left:1034px; top:590px;"><span>停靠<br>Dock</span></div>
+
+  <div class="card" style="left:60px; top:760px; width:520px;">
+    <b>基数说明：</b>Vessel 1 : N TrackPoint（一艘船产生多个轨迹点）；Port 1 : N Berth（一个港口包含多个泊位）；
+    Vessel M : N Berth（同一船舶可分时停靠多个泊位，同一泊位可分时接待多船），由 VesselDock 记录每次靠泊事件及进出港时间。
+  </div>
+  <div class="card" style="left:620px; top:800px; width:520px;">
+    <b>说明：</b>AISRaw 为导入暂存表，保留原始字符串与来源行号，不与业务表建立外键；<br>
+    VesselDock 的时段冲突由触发器保证，Berth.Status 由触发器在同一事务内同步维护。
+  </div>
+</body>
+</html>
+

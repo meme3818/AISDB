@@ -1,0 +1,35 @@
+{
+  "source_csv": "archive\\ais_data.csv",
+  "source_csv_sha256": "67b055f325fe96172090852546e3a33a73abe612989dcd12ff3f86bb05e717cb",
+  "csv_rows": 358351,
+  "csv_vessels": 3891,
+  "csv_invalid_mmsi_rows": 14,
+  "csv_missing": {
+    "draught": 25543,
+    "heading": 20614,
+    "cog": 3169,
+    "width": 3711,
+    "length": 3743,
+    "sog": 458
+  },
+  "csv_duplicate_rows": 6259,
+  "csv_duplicate_mmsi": 1425,
+  "csv_conflict_mmsi": 79,
+  "csv_conflict_fields": {
+    "shiptype": 22,
+    "width": 32,
+    "length": 40,
+    "draught": 1844
+  },
+  "noaa_vessels": 603,
+  "source_conflicts": 1,
+  "vessels_total": 4493,
+  "track_points_kept": 231403,
+  "track_points_dropped": {
+    "cog_unavailable": 53148,
+    "invalid_mmsi": 867,
+    "sog_invalid": 496,
+    "duplicate_key": 12
+  },
+  "quality_issues": 1525
+}
